@@ -302,6 +302,10 @@ where
     fn operation_input(ctx: &mut crate::generate::GenContext, operation: &mut Operation) {
         // `subschema_for` `description` is none, while `root_schema_for` is some
         let root_schema = ctx.schema.root_schema_for::<T>();
+        operation.summary = root_schema
+            .get("title")
+            .and_then(|t| t.as_str())
+            .map(String::from);
         operation.description = root_schema
             .get("description")
             .and_then(|d| d.as_str())
