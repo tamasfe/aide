@@ -3,6 +3,9 @@
 #[cfg(feature = "axum-extra-typed-routing")]
 pub mod typed;
 
+#[cfg(feature = "axum-extra-routing")]
+pub mod resource;
+
 use std::{convert::Infallible, mem};
 
 use crate::{
